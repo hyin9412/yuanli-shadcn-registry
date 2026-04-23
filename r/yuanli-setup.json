@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "yuanli-setup",
+  "title": "Yuanli Setup",
+  "description": "Runtime and style imports required by Yuanli components.",
+  "dependencies": [
+    "@tod-m/materials",
+    "@arco-design/web-react",
+    "@arco-design/theme-ve-o-design",
+    "@arco-design/iconbox-react-ve-o-design",
+    "less"
+  ],
+  "files": [
+    {
+      "path": "registry/base-nova/yuanli-setup/yuanli-setup.ts",
+      "content": "\"use client\"\n\nimport \"@arco-design/web-react/es/_util/react-19-adapter\"\nimport \"@arco-design/theme-ve-o-design/css/arco.css\"\nimport \"@tod-m/materials/ve-o/es/style/index.css\"\nimport \"@tod-m/materials/es/style/index.css\"\n",
+      "type": "registry:file",
+      "target": "$lib/yuanli-setup.ts"
+    }
+  ],
+  "docs": "Import `@/lib/yuanli-setup` in your app entry before other Yuanli components mount.",
+  "type": "registry:file"
+}

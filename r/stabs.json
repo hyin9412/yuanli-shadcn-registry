@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stabs",
+  "title": "Stabs",
+  "description": "Yuanli Tabs thin wrapper preserving TOD and Arco tab behavior.",
+  "dependencies": [
+    "@tod-m/materials",
+    "@arco-design/web-react",
+    "@arco-design/theme-ve-o-design",
+    "@arco-design/iconbox-react-ve-o-design",
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge",
+    "less"
+  ],
+  "registryDependencies": [
+    "yuanli-utils",
+    "yuanli-setup"
+  ],
+  "files": [
+    {
+      "path": "registry/base-nova/stabs/Stabs.tsx",
+      "content": "\"use client\"\n\nimport { forwardRef } from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport {\n  Tabs as TodTabs,\n  type TabsProps as TodTabsProps,\n} from \"@tod-m/materials/ve-o/es\"\n\nimport { cn } from \"../../lib/utils\"\n\nconst tabsVariants = cva(\"w-full\", {\n  variants: {\n    width: {\n      default: \"w-full\",\n      auto: \"w-auto\",\n    },\n  },\n  defaultVariants: {\n    width: \"default\",\n  },\n})\n\ntype TabsProps = TodTabsProps & VariantProps<typeof tabsVariants>\n\nconst TabsRoot = forwardRef<unknown, TabsProps>(\n  ({ className, width, ...props }, ref) => {\n    return (\n      <TodTabs\n        ref={ref}\n        data-slot=\"tabs\"\n        className={cn(tabsVariants({ width }), className)}\n        {...props}\n      />\n    )\n  }\n)\n\nTabsRoot.displayName = \"Tabs\"\n\nconst Tabs = Object.assign(TabsRoot, {\n  TabPane: TodTabs.TabPane,\n  TabsBadge: TodTabs.TabsBadge,\n})\n\nconst TabsTabPane = TodTabs.TabPane\nconst TabsBadge = TodTabs.TabsBadge\n\nexport { Tabs, TabsBadge, TabsTabPane, tabsVariants }\nexport type { TabsProps }\n",
+      "type": "registry:component",
+      "target": "$ui/Stabs.tsx"
+    }
+  ],
+  "docs": "After installation, import `@/lib/yuanli-setup` in your app entry to load the React 19 adapter and Yuanli styles.",
+  "type": "registry:ui"
+}

@@ -1,0 +1,97 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "yuanli-component-library-shadcn",
+  "homepage": "https://hyin9412.github.io/yuanli-shadcn-registry",
+  "items": [
+    {
+      "name": "yuanli-utils",
+      "type": "registry:file",
+      "title": "Yuanli Utils",
+      "description": "Utility helpers required by Yuanli shadcn-wrapped components.",
+      "files": [
+        {
+          "path": "registry/base-nova/yuanli-utils/utils.ts",
+          "type": "registry:file",
+          "target": "$lib/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "yuanli-setup",
+      "type": "registry:file",
+      "title": "Yuanli Setup",
+      "description": "Runtime and style imports required by Yuanli components.",
+      "dependencies": [
+        "@tod-m/materials",
+        "@arco-design/web-react",
+        "@arco-design/theme-ve-o-design",
+        "@arco-design/iconbox-react-ve-o-design",
+        "less"
+      ],
+      "docs": "Import `@/lib/yuanli-setup` in your app entry before other Yuanli components mount.",
+      "files": [
+        {
+          "path": "registry/base-nova/yuanli-setup/yuanli-setup.ts",
+          "type": "registry:file",
+          "target": "$lib/yuanli-setup.ts"
+        }
+      ]
+    },
+    {
+      "name": "sbutton",
+      "type": "registry:ui",
+      "title": "Sbutton",
+      "description": "Yuanli Button thin wrapper preserving TOD and Arco button behavior.",
+      "dependencies": [
+        "@tod-m/materials",
+        "@arco-design/web-react",
+        "@arco-design/theme-ve-o-design",
+        "@arco-design/iconbox-react-ve-o-design",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge",
+        "less"
+      ],
+      "registryDependencies": [
+        "yuanli-utils",
+        "yuanli-setup"
+      ],
+      "docs": "After installation, import `@/lib/yuanli-setup` in your app entry to load the React 19 adapter and Yuanli styles.",
+      "files": [
+        {
+          "path": "registry/base-nova/sbutton/Sbutton.tsx",
+          "type": "registry:component",
+          "target": "$ui/Sbutton.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stabs",
+      "type": "registry:ui",
+      "title": "Stabs",
+      "description": "Yuanli Tabs thin wrapper preserving TOD and Arco tab behavior.",
+      "dependencies": [
+        "@tod-m/materials",
+        "@arco-design/web-react",
+        "@arco-design/theme-ve-o-design",
+        "@arco-design/iconbox-react-ve-o-design",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge",
+        "less"
+      ],
+      "registryDependencies": [
+        "yuanli-utils",
+        "yuanli-setup"
+      ],
+      "docs": "After installation, import `@/lib/yuanli-setup` in your app entry to load the React 19 adapter and Yuanli styles.",
+      "files": [
+        {
+          "path": "registry/base-nova/stabs/Stabs.tsx",
+          "type": "registry:component",
+          "target": "$ui/Stabs.tsx"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sbutton",
+  "title": "Sbutton",
+  "description": "Yuanli Button thin wrapper preserving TOD and Arco button behavior.",
+  "dependencies": [
+    "@tod-m/materials",
+    "@arco-design/web-react",
+    "@arco-design/theme-ve-o-design",
+    "@arco-design/iconbox-react-ve-o-design",
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge",
+    "less"
+  ],
+  "registryDependencies": [
+    "yuanli-utils",
+    "yuanli-setup"
+  ],
+  "files": [
+    {
+      "path": "registry/base-nova/sbutton/Sbutton.tsx",
+      "content": "\"use client\"\n\nimport { forwardRef } from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport {\n  Button as TodButton,\n  type ButtonProps as TodButtonProps,\n} from \"@tod-m/materials/ve-o/es\"\n\nimport { cn } from \"../../lib/utils\"\n\nconst buttonVariants = cva(\"\", {\n  variants: {\n    fullWidth: {\n      true: \"w-full\",\n      false: \"\",\n    },\n  },\n  defaultVariants: {\n    fullWidth: false,\n  },\n})\n\ntype ButtonProps = Omit<TodButtonProps, \"type\"> &\n  VariantProps<typeof buttonVariants> & {\n    type?: TodButtonProps[\"type\"] | \"iconButton\"\n  }\n\nconst ButtonRoot = forwardRef<unknown, ButtonProps>(\n  ({ className, fullWidth, ...props }, ref) => {\n    return (\n      <TodButton\n        ref={ref}\n        data-slot=\"button\"\n        className={cn(buttonVariants({ fullWidth }), className)}\n        {...props}\n      />\n    )\n  }\n)\n\nButtonRoot.displayName = \"Button\"\n\nconst Button = Object.assign(ButtonRoot, {\n  Group: TodButton.Group,\n  __BYTE_BUTTON: (TodButton as typeof TodButton & { __BYTE_BUTTON?: boolean })\n    .__BYTE_BUTTON,\n})\n\nexport { Button, buttonVariants }\nexport type { ButtonProps }\n",
+      "type": "registry:component",
+      "target": "$ui/Sbutton.tsx"
+    }
+  ],
+  "docs": "After installation, import `@/lib/yuanli-setup` in your app entry to load the React 19 adapter and Yuanli styles.",
+  "type": "registry:ui"
+}
